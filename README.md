@@ -35,7 +35,7 @@ When a test fails, its trace is saved. Open it from the HTML report, or with `np
 
 `.github/workflows/playwright.yml` runs all tests on every push and every Pull Request to `main`: it installs Node.js and the project, downloads Chromium and Firefox, runs `npx playwright test`, and uploads the HTML report as an artifact (download it from the run page under **Actions**).
 
-The visual test is skipped in CI: its reference screenshots were created on macOS, and CI runs on Linux, where fonts render differently. To compare screenshots in CI too, the references should be created on Linux (for example in Playwright's Docker image).
+The visual test is skipped in CI: its reference screenshots were created on macOS, and CI runs on Linux, where fonts render differently. To compare screenshots in CI too, the references should be created on Linux .
 
 ## What is tested
 
@@ -82,4 +82,4 @@ playwright.config.ts
 - Visual comparison for more screens. Screenshots depend on the operating system and fonts, so in CI the baselines should be created inside the same Docker image that runs the tests.
 - More checks in the E2E flow: tax and total, cancelling a checkout, checkout validation errors.
 - Tests for the other demo users, such as `performance_glitch_user` and `error_user`.
-- Reading the expected products and prices from one data file, so the same flow can run with different baskets.
+- Run the E2E purchase test with several baskets (one product, several products, all products), read from a data file, like the data-driven login tests.
