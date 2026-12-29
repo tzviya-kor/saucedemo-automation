@@ -1,0 +1,44 @@
+# Bonus: runs all Playwright tests on GitHub's servers
+name: Playwright Tests
+
+# When to run: on every push to main, and on every Pull Request to main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest   # a clean Linux machine for every run
+    timeout-minutes: 30
+
+    steps:
+      # 1. Get the project code
+      - uses: actions/checkout@v4
+
+      # 2. Install Node.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 3. Install the project packages
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Download the browsers (and the Linux libraries they need)
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox
+
+      # 5. Run the tests
+      - name: Run Playwright tests
+        run: npx playwright test
+
+      # 6. Save the HTML report (also when tests fail), to download from the run page
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
